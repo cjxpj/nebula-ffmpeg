@@ -2,9 +2,15 @@
 
 FFmpeg 的词库封装。词库负责拼参数，底层用 `$启动进程$` 以 **argv** 形式拉起 `ffmpeg` / `ffprobe`，不经 shell，不做字符串拼接注入。
 
-- 版本：3.0.5
+- 版本：3.1.0
 - 地址：`github.com/cjxpj/nebula-ffmpeg`
-- 依赖：系统已安装 `ffmpeg` 与 `ffprobe`（在 PATH 里，或用 `$ffmpeg.设置程序$` 指定完整路径）
+- 依赖：随库携带 `ffmpeg` / `ffprobe` 资源包（Windows x64 / Linux x64 / macOS x64、arm64），下载库后首次运行自动解压当前平台，下载即用；未覆盖的平台回退 PATH，也可用 `$ffmpeg.设置程序$` / `$ffmpeg.设置探测$` 指定完整路径
+
+## 内置二进制
+
+`资源/bin/` 随库携带各平台压缩包（`win-x64.zip` / `linux-x64.zip` / `darwin-x64.zip` / `darwin-arm64.zip`；来源 ffmpeg-static b6.1.1，FFmpeg 6.1.1，GPLv3，许可见 `资源/bin/LICENSE`）。
+
+库初始化时按当前平台把对应压缩包解压到 `资源/bin/<平台>/`（已解压不重复解压，Linux / macOS 自动加执行权限），并把默认程序 / 探测指向解压结果；`$ffmpeg.设置程序$` / `$ffmpeg.设置探测$` 传空即恢复内置，传自定义路径则不再使用内置。
 
 ## 和 dll 的关系
 
@@ -28,7 +34,7 @@ $引入 ffmpeg$
 [f]main
 可:$ffmpeg.可用$
 如果:%可%!=true
-    $失败 "没找到 ffmpeg，请先安装或设置程序路径"$
+    $失败 "ffmpeg 不可用，请检查内置程序或设置程序路径"$
     返回
 如果尾
 $ffmpeg.截图 video.mp4 cover.jpg 5$
@@ -58,8 +64,8 @@ $ffmpeg.裁剪 video.mp4 clip.mp4 00:00:10 30$
 
 | 函数 | 说明 |
 | --- | --- |
-| `$ffmpeg.设置程序 路径$` | ffmpeg 可执行文件，空则回到 `ffmpeg` |
-| `$ffmpeg.设置探测 路径$` | ffprobe 可执行文件，空则回到 `ffprobe` |
+| `$ffmpeg.设置程序 路径$` | ffmpeg 可执行文件，空则回到内置程序（没有内置时回退 `ffmpeg`） |
+| `$ffmpeg.设置探测 路径$` | ffprobe 可执行文件，空则回到内置程序（没有内置时回退 `ffprobe`） |
 | `$ffmpeg.设置超时 毫秒$` | 默认超时，0 不限 |
 | `$ffmpeg.配置$` | 返回 `{程序, 探测, 超时}` |
 | `$ffmpeg.可用$` | 能否跑 `-version` |

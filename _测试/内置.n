@@ -1,0 +1,49 @@
+$引入 ffmpeg$
+
+[测试]内置程序默认可用
+可:$ffmpeg.可用$
+$断言 相等 %可% true$
+配:$ffmpeg.配置$
+$断言 包含 %配.程序% 资源/bin$
+文:$ffmpeg.版本$
+$断言 包含 %文% ffmpeg version$
+编:$ffmpeg.编码器$
+$断言 包含 %编% libx264$
+
+[测试]设置程序可覆盖并可恢复内置
+路:$ffmpeg.设置程序 C:/自定义/ffmpeg.exe$
+$断言 相等 %路% C:/自定义/ffmpeg.exe$
+配:$ffmpeg.配置$
+$断言 相等 %配.程序% C:/自定义/ffmpeg.exe$
+回:$ffmpeg.设置程序 %空格%$
+$断言 包含 %回% 资源/bin$
+配2:$ffmpeg.配置$
+$断言 包含 %配2.程序% 资源/bin$
+$ffmpeg.设置探测 %空格%$
+
+[测试]内置程序处理媒体
+配:$ffmpeg.配置$
+目:$创建临时目录 内置测试$
+入:%目%/sample.mp4
+参:["-hide_banner","-loglevel","error","-y","-f","lavfi","-i","testsrc=size=160x120:rate=10:duration=1","-f","lavfi","-i","sine=frequency=440:duration=1","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac","-shortest","%入%"]
+选:@{}
+结:$!启动进程 %配.程序% %参% %选%$
+$断言 相等 %结.退出码% 0$
+信:$ffmpeg.媒体信息 %入%$
+$断言 相等 %信.status% ok$
+$断言 包含 %信.format_name% mp4$
+$断言 大于 %信.duration% 0$
+图:%目%/cover.jpg
+截:$ffmpeg.截图 %入% %图% 0.5$
+$断言 相等 %截.status% ok$
+$断言 大于 %截.大小% 0$
+出:%目%/clip.mp4
+裁:$ffmpeg.裁剪 %入% %出% 0 1$
+$断言 相等 %裁.status% ok$
+压:%目%/small.mp4
+果:$ffmpeg.压缩 %入% %压% 28$
+$断言 相等 %果.status% ok$
+声:%目%/audio.mp3
+提:$ffmpeg.提取音频 %入% %声%$
+$断言 相等 %提.status% ok$
+$清理临时目录 %目%$
