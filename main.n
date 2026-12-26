@@ -5,6 +5,10 @@
 // 进程执行选项：默认限制输出上限，按调用场景覆盖。
 [JSON]进程选项
 输出上限:2097152
+超时=?
+宽=?
+crf=?
+视频编码=?
 
 // 进程执行结果：command 固定，按执行情况补 status / error / code / ok / 输出 / 大小。
 [JSON]执行结果
@@ -20,6 +24,13 @@ ok=?
 [JSON]状态结果
 status:ok
 error=?
+path=?
+format_name=?
+duration=?
+size=?
+bit_rate=?
+streams=?
+raw=?
 
 [f]初始化
 .ff程序:ffmpeg
