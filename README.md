@@ -2,7 +2,7 @@
 
 FFmpeg 的词库封装。词库负责拼参数，底层用 `$启动进程$` 以 **argv** 形式拉起 `ffmpeg` / `ffprobe`，不经 shell，不做字符串拼接注入。
 
-- 版本：3.1.1
+- 版本：3.1.2
 - 地址：`github.com/cjxpj/nebula-ffmpeg`
 - 依赖：随库携带 `ffmpeg` / `ffprobe` 资源包（Windows x64 / Linux x64 / macOS x64、arm64），下载库后首次运行自动解压当前平台，下载即用；未覆盖的平台回退 PATH，也可用 `$ffmpeg.设置程序$` / `$ffmpeg.设置探测$` 指定完整路径
 
