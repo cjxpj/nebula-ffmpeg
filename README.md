@@ -2,7 +2,7 @@
 
 FFmpeg 的词库封装：转码、截取、截图、抽媒体信息，词库一行搞定。词库负责拼参数，底层用 `$启动进程$` 以 **argv** 形式拉起 `ffmpeg` / `ffprobe`，不经 shell，不做字符串拼接注入。
 
-- 版本：3.1.3
+- 版本：4.0.0
 - 地址：`github.com/cjxpj/nebula-ffmpeg`
 - 适配：星云引擎适配版本 8
 - 许可：MIT（内置 FFmpeg 二进制为 GPLv3，见 `资源/bin/LICENSE`）
