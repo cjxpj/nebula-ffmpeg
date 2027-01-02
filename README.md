@@ -4,7 +4,7 @@ FFmpeg 的词库封装：转码、截取、截图、抽媒体信息，词库一�
 
 - 版本：4.0.0
 - 地址：`github.com/cjxpj/nebula-ffmpeg`
-- 适配：星云引擎适配版本 8
+- 适配：星云引擎适配版本 9
 - 许可：MIT（内置 FFmpeg 二进制为 GPLv3，见 `资源/bin/LICENSE`）
 - 依赖：随库携带 `ffmpeg` / `ffprobe` 资源包（Windows x64 / Linux x64 / macOS x64、arm64），下载库后首次运行自动解压当前平台，下载即用；未覆盖的平台回退 PATH，也可用 `$ffmpeg.设置程序$` / `$ffmpeg.设置探测$` 指定完整路径
 
